@@ -9,7 +9,7 @@ not, use the `srcdpi` property in an `output` block to specify otherwise.
 
 When making new files in Illustrator, choose a document profile with a ppi
 of x. Then, the width and height you specify will be the width and height
-of the image created with a dpi of x specified in your images.yaml file.
+of the image created with a dpi of x specified in your `images.yaml` file.
 
 ## DPI of Inkscape Files
 
@@ -41,5 +41,6 @@ it.
 ## How can I render images with x?
 
 You'll need to add another render backend. This will involve writing a
-function that accepts input, output, and dpi parameters. Then, you add
+function that accepts input, output, and the `output` dict as specified in
+the `images.yaml` file. Then, you add
 this function to the `backends` dict in the `compile` function.
