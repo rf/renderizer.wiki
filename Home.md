@@ -39,6 +39,10 @@ your `images.yaml` file, the image will be x by y _pixels_ when rendered.
    extension).
 * rename: sets some string to the name of each file rendered.  Really only
    useful if you have a group which only has a single image.
+
+The following properties are supported in both the `output` block and in an
+image group:
+
 * simtype: simulator type, retrieved from Titanium when run as a Ti build
    plugin.  For example 'iphone'.  This can be a single string or an array
    of acceptable values.
