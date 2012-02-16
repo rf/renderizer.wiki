@@ -22,6 +22,35 @@ you can use this hack: specify x by y as size of your image in _points_ in
 Inkscape when creating a file.  Then, when you specify a DPI of *72* in
 your `images.yaml` file, the image will be x by y _pixels_ when rendered.
 
+## Properties supported in an `output` block
+
+* path: the destination path, from your project directory
+* dpi: the dpi sent to the render backend; for Inkscape this is specified
+   directly on the command line, for Illustrator this is divided by the srcdpi
+   to produce the `scaling` property, unless `scaling` is set manually.
+* srcdpi: dpi of the source image; used by the Illustrator backend to
+   calculate the scaling property
+* scaling: given directly to Illustrator, telling it how much to scale the
+   width and height of the file in percent.  For example 100 (to get the size
+   it was created at) or 200 (to get twice the size it was created at).
+* backend: the renderer to use.  Currently 'illustrator' and 'inkscape' are
+   supported.
+* append: appends some string to the end of each file (before the .png
+   extension).
+* rename: sets some string to the name of each file rendered.  Really only
+   useful if you have a group which only has a single image.
+* simtype: simulator type, retrieved from Titanium when run as a Ti build
+   plugin.  For example 'iphone'.  This can be a single string or an array
+   of acceptable values.
+* devicefamily: also retrieved from Ti.  Can also be a single str or an array
+   of acceptable strings.
+* platform: Ti prop, can be a str or array of acceptable strs.  For example
+   'ios'.
+* command: Ti prop, can be a str or array of acceptable strs.  For example
+   'simulator'.
+* deploytype: Ti prop, can be a str or array of acceptable strs.  For example
+   'development' or 'production'.
+
 ## You're using the terms dpi and ppi totally incorrectly!
 
 Probably.  I'm a developer, not a graphic designer -- I'm concerned with
