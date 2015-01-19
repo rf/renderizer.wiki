@@ -35,7 +35,8 @@ your `images.yaml` file, the image will be x by y _pixels_ when rendered.
    it was created at) or 200 (to get twice the size it was created at).
 * backend: the renderer to use.  Currently 'illustrator' and 'inkscape' are
    supported.
-* append: appends some string to the end of each file (before the .png
+* prepend: prepends some string to the beginning of each filename
+* append: appends some string to the end of each filename (before the .png
    extension).
 * rename: sets some string to the name of each file rendered.  Really only
    useful if you have a group which only has a single image.
